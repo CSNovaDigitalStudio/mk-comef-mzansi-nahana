@@ -1,0 +1,12 @@
+'use strict';
+const nav=document.querySelector('#nav'), toggle=document.querySelector('#nav-toggle');
+const setMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Close':'Menu';};
+toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus();}});
+const priorLinks=new Map([['#about','about.html'],['#founder','about.html'],['#charter','about.html'],['#thinking','programmes.html'],['#roadmap','programmes.html'],['#champions','programmes.html'],['#resources','starter-pack.html'],['#join','join.html'],['#hosting','join.html'],['#contact','join.html']]);
+if(document.body.dataset.page==='index.html'&&priorLinks.has(location.hash))location.replace(priorLinks.get(location.hash)+location.hash);
+const search=document.querySelector('#resource-search'), resources=[...document.querySelectorAll('[data-resource]')];
+if(search)search.addEventListener('input',()=>{const term=search.value.trim().toLowerCase();for(const r of resources)r.hidden=!r.textContent.toLowerCase().includes(term);document.querySelector('#no-results').hidden=resources.some(r=>!r.hidden);});
+const demo=document.querySelector('#demo');
+if(demo)demo.addEventListener('submit',e=>{e.preventDefault();const values=new FormData(e.currentTarget);document.querySelector('#form-result').textContent=values.get('role')+' · '+values.get('province')+' · '+values.get('arena')+'. Nothing was sent or saved.';});
